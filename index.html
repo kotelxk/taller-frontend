@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Taller DevOps Frontend</title>
+</head>
+<body>
+  <h1>Frontend Taller DevOps</h1>
+  <p>Este frontend consume la API del taller.</p>
+
+  <button onclick="consultarApi()">Consultar API</button>
+
+  <pre id="resultado"></pre>
+
+  <script>
+    const API_URL = "__API_URL__";
+
+    async function consultarApi() {
+      const respuesta = await fetch(`${API_URL}/api/saludo`);
+      const data = await respuesta.json();
+      document.getElementById("resultado").textContent = data.mensaje;
+    }
+  </script>
+</body>
+</html>
